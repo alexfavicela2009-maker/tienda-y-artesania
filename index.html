@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don Pepe – Tienda y Artesanías</title>
+<style>
+:root{--bg:#f6f8f2;--surface:#ffffff;--text:#1d2a1f;--muted:#55645a;--green:#1f6b3a;--yellow:#f2b705;--line:#d9e2d3;--on-green:#ffffff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--surface:#1b261e;--text:#eef3ea;--muted:#a9b8ad;--green:#4cb36f;--line:#2c3b30;--on-green:#0d1a11}}
+:root[data-theme="dark"]{--bg:#121a14;--surface:#1b261e;--text:#eef3ea;--muted:#a9b8ad;--green:#4cb36f;--line:#2c3b30;--on-green:#0d1a11}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Trebuchet MS",Verdana,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:var(--green);color:var(--on-green);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 1rem}
+header strong{font-size:1.15rem}
+nav{display:flex;flex-wrap:wrap;gap:.9rem}
+nav a{color:inherit;text-decoration:none;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+section{max-width:1000px;margin:0 auto;padding:2.5rem 1rem}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .6rem}
+h1{font-size:clamp(2rem,6vw,3.2rem)}
+h2{font-size:1.7rem}
+.hero{background:var(--surface);border-bottom:4px solid var(--yellow);max-width:none}
+.hero div{max-width:1000px;margin:0 auto}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;background:var(--green);color:var(--on-green);padding:.75rem 1.3rem;border-radius:8px;text-decoration:none;font-weight:700;border:0;font-size:1rem;cursor:pointer}
+.btn.alt{background:var(--yellow);color:#1d2a1f;margin-left:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.item .ico{font-size:2.4rem}
+.item h3{margin:.3rem 0 0;font-size:1.05rem}
+.item p{margin:.2rem 0 .6rem;color:var(--muted);font-size:.92rem}
+.price{font-weight:700;color:var(--green);font-size:1.15rem}
+.promo{background:var(--yellow);color:#1d2a1f;border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:.8rem}
+.promo h3{margin:0 0 .2rem}
+.promo p{margin:0}
+form{display:grid;gap:.7rem;max-width:520px}
+label{font-weight:600}
+input,textarea{width:100%;padding:.65rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.chip{border:1px solid var(--green);background:var(--surface);color:var(--text);padding:.45rem 1rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.chip.on{background:var(--green);color:var(--on-green)}
+footer{text-align:center;padding:1.5rem 1rem 5rem;color:var(--muted);border-top:1px solid var(--line)}
+.wa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#25d366;color:#0b2e17;font-weight:700;text-decoration:none;padding:.8rem 1.1rem;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3);z-index:6}
+</style>
+</head>
+<body>
+<header>
+<strong>Don Pepe · Tienda y Artesanías</strong>
+<nav aria-label="Principal">
+<a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#promociones">Promociones</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio"><div>
+<h1>Lo básico para tu hogar y arte hecho a mano, en un solo lugar</h1>
+<p>Productos de primera necesidad y artesanías ecuatorianas. Mira los precios y haz tu pedido por WhatsApp o desde esta página.</p>
+<a class="btn" href="#catalogo">Ver productos</a><a class="btn alt" href="#contacto">Hacer un pedido</a>
+</div></section>
+
+<section id="catalogo">
+<h2>Catálogo</h2>
+<div class="filtros" role="group" aria-label="Categorías"><button class="chip on" data-c="todo">Todo</button><button class="chip" data-c="tienda">Tienda</button><button class="chip" data-c="arte">Artesanías</button></div>
+<div class="grid" id="lista"></div>
+</section>
+
+<section id="promociones">
+<h2>Promociones de la semana</h2>
+<div class="promo"><h3>Combo familiar</h3><p>Arroz 2 kg + aceite 1 L + azúcar 2 kg por $9.50</p></div>
+<div class="promo"><h3>Desayuno completo</h3><p>Leche 1 L + pan + huevos (6) por $4.20</p></div>
+<div class="promo"><h3>Regalo artesanal</h3><p>Bufanda de alpaca + 2 llaveros de tagua por $21.00</p></div>
+</section>
+
+<section id="nosotros">
+<h2>Nosotros</h2>
+<p>Somos una tienda de barrio con más de 10 años atendiendo a las familias del sector. Ofrecemos productos de primera necesidad a precios justos y, además, artesanías hechas a mano por artesanos locales.</p>
+<p><strong>Dirección:</strong> Av. Principal y calle Sucre, Quito, Ecuador<br>
+<strong>Horario:</strong> Lunes a sábado 7:00 – 20:00, domingo 8:00 – 14:00</p>
+</section>
+
+<section id="contacto">
+<h2>Contacto y pedidos</h2>
+<form id="pedido">
+<div><label for="n">Nombre</label><input id="n" required></div>
+<div><label for="t">Teléfono</label><input id="t" type="tel" required></div>
+<div><label for="m">Tu pedido o consulta</label><textarea id="m" rows="4" required placeholder="Ej: 2 kg de arroz y 1 sombrero de paja toquilla"></textarea></div>
+<button class="btn" type="submit">Enviar por WhatsApp</button>
+</form>
+</section>
+
+<footer>© 2026 Don Pepe Tienda y Artesanías · Atención a domicilio en el sector</footer>
+
+<a class="wa" id="wa" href="https://wa.me/593999999999?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+// Catálogo editable: [emoji, nombre, detalle, precio, categoría ("tienda" o "arte")].
+var productos=[
+["🍚","Arroz","Funda de 2 kg",2.40,"tienda"],
+["🛢️","Aceite","Botella de 1 litro",2.10,"tienda"],
+["🥛","Leche","Funda de 1 litro",1.05,"tienda"],
+["🍞","Pan","Funda de 10 unidades",1.50,"tienda"],
+["🥚","Huevos","Cubeta de 30",4.80,"tienda"],
+["🍬","Azúcar","Funda de 2 kg",2.20,"tienda"],
+["🧼","Detergente","Funda de 1 kg",2.60,"tienda"],
+["🚽","Papel higiénico","Paquete de 4 rollos",1.90,"tienda"],
+["👒","Sombrero de paja toquilla","Tejido a mano, tallas S–L",28.00,"arte"],
+["🧶","Poncho de lana","Estilo otavaleño",35.00,"arte"],
+["🧣","Bufanda de alpaca","Suave y abrigada",18.00,"arte"],
+["🏺","Jarrón de cerámica","Pintado a mano, 25 cm",22.00,"arte"],
+["🔑","Llavero de tagua","Marfil vegetal tallado",2.50,"arte"],
+["📿","Collar de tagua","Colores naturales",9.00,"arte"],
+["👜","Bolso tejido","Fibra natural con forro",24.00,"arte"],
+["🎭","Máscara decorativa","Madera tallada y pintada",30.00,"arte"]
+];
+var lista=document.getElementById("lista");
+function pintar(c){
+lista.innerHTML="";
+productos.forEach(function(p){
+if(c!=="todo"&&p[4]!==c)return;
+var d=document.createElement("div");d.className="item";
+d.innerHTML='<div class="ico" aria-hidden="true">'+p[0]+'</div><h3>'+p[1]+'</h3><p>'+p[2]+'</p><span class="price">$'+p[3].toFixed(2)+'</span>';
+lista.appendChild(d);
+});
+}
+document.querySelectorAll(".chip").forEach(function(b){
+b.addEventListener("click",function(){
+document.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+b.classList.add("on");pintar(b.dataset.c);
+});
+});
+pintar("todo");
+document.getElementById("pedido").addEventListener("submit",function(e){
+e.preventDefault();
+var t="Hola, soy "+document.getElementById("n").value+" ("+document.getElementById("t").value+"). "+document.getElementById("m").value;
+window.open("https://wa.me/593999999999?text="+encodeURIComponent(t),"_blank");
+});
+</script>
+</body>
+</html>
